@@ -111,26 +111,28 @@ Emits while received item satisfy a condition
 TakeWhile(ReactiveCondition<T> condition)
 ```
 
-### Millis
-Emits millis when a item is received
+### Timestamp
+Emits timestamp when a item is received
+
+*Millis version*
 ```
 Millis()
 ```
 
-### Micros
-Emits micros when a item is received
+*Micros version*
 ```
 Micros()
 ```
 
-### ElapsedMillis
-Emits millis elapsed from the last item is received
+### Elapsed
+Emits time elapsed since last item is received
+
+*Millis version*
 ```
 ElapsedMillis()
 ```
 
-### ElapsedMicros
-Emits micros elapsed from the last item is received
+*Micros version*
 ```
 ElapsedMicros()
 ```
