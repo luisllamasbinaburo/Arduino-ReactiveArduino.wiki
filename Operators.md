@@ -57,12 +57,6 @@ Emit the item received transformed by a function to another type of data
 Map(ReactiveMap<Torig, Tdest> map)
 ```
 
-### Toggle
-Emits an state that toggles each time an item is received
-```
-Toggle(bool state = false)
-```
-
 ### Skip
 Skips N items received
 ```
