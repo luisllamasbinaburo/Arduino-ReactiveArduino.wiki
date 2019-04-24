@@ -3,140 +3,140 @@ Emits the first item in a sequence, when the sequence is complete.
 ```
 First()
 ```
-*To emit as soon as recieved use `TakeFirst()`*
+*To emit as soon as received use `TakeFirst()`*
 
 ### Last
 Emits the last item in a sequence, when the sequence is complete.
 ```
 First()
 ```
-*To emit as soon as recieved use `TakeLast()`*
+*To emit as soon as received use `TakeLast()`*
 ```
 Last()
 ```
 
 ### Distinct
-Emits the item recieved if is not equal to the last item recieved.
+Emits the item received if is not equal to the last item received.
 ```
 Distinct() 
 ```
 
 ### Where
-Emit the item recieved if it satisfy a condition
+Emit the item received if it satisfy a condition
 ```
 Where(ReactiveCondition<T> condition)
 ```
 
 ### Select
-Emit the item recieved transformed by a function
+Emit the item received transformed by a function
 ```
 Select(ReactiveFunction<T> function)
 ```
 
 ### ForEach
-Performs an action each time it recieved an item
+Performs an action each time it received an item
 ```
 ForEach(ReactiveAction<T> function)
 ```
 
 ### If
-Performs an action each time if the item recieved satisfy a condition
+Performs an action each time if the item received satisfy a condition
 ```
 If(ReactiveCondition<T> condition, ReactiveAction<T> function)
 ```
 
 ### Cast
-Cast the recieved item
+Cast the received item
 ```
 Cast()
 ```
 
 ### Map
-Emit the item recieved transformed by a function to another type of data
+Emit the item received transformed by a function to another type of data
 ```
 Map(ReactiveMap<Torig, Tdest> map)
 ```
 
 ### Toggle
-Emits an state that toggles each time an item is recieved
+Emits an state that toggles each time an item is received
 ```
 Toggle(bool state = false)
 ```
 
 ### Skip
-Skips N items recieved
+Skips N items received
 ```
 Skip(size_t num)
 ```
 
 ### SkipUntil
-Skips until recieved item satisfy a condition
+Skips until received item satisfy a condition
 ```
 SkipUntil(ReactiveCondition<T> condition)
 ```
 
 ### SkipWhile
-Skips while recieved item satisfy a condition
+Skips while received item satisfy a condition
 ```
 SkipWhile(ReactiveCondition<T> condition)
 ```
 
 ### Take
-Emits the N first items recieved
+Emits the N first items received
 ```
 Take(size_t num)
 ```
 
 ### TakeAt
-Emits the N item recieved
+Emits the N item received
 ```
 TakeAt(size_t index)
 ```
 
 ### TakeFirst
-Emits the first item recieved
+Emits the first item received
 ```
 TakeFirst()
 ```
 
 ### TakeLast
-Emits the last item recieved
+Emits the last item received
 ```
 TakeLast()
 ```
 
 ### TakeUntil
-Emits until recieved item satisfy a condition
+Emits until received item satisfy a condition
 ```
 TakeUntil(ReactiveCondition<T> condition)
 ```
 
 ### TakeWhile
-Emits while recieved item satisfy a condition
+Emits while received item satisfy a condition
 ```
 TakeWhile(ReactiveCondition<T> condition)
 ```
 
 ### Millis
-Emits millis when a item is recieved
+Emits millis when a item is received
 ```
 Millis()
 ```
 
 ### Micros
-Emits micros when a item is recieved
+Emits micros when a item is received
 ```
 Micros()
 ```
 
 ### ElapsedMillis
-Emits millis elapsed from the last item is recieved
+Emits millis elapsed from the last item is received
 ```
 ElapsedMillis()
 ```
 
 ### ElapsedMicros
-Emits micros elapsed from the last item is recieved
+Emits micros elapsed from the last item is received
 ```
 ElapsedMicros()
 ```
@@ -172,19 +172,19 @@ Buffer()
 ```
 
 ### Join
-Join recieved items using a separator
+Join received items using a separator
 ```
 Join(char separator = ',')
 ```
 
 ### ParseInt
-Parse the recieved item to Int
+Parse the received item to Int
 ```
 ParseInt()
 ```
 
 ### ParseFloat
-Parse the recieved item to Float
+Parse the received item to Float
 ```
 ParseFloat()
 ```
