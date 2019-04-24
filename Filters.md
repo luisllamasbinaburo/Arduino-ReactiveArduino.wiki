@@ -28,30 +28,6 @@ Emits the median of five latest received items
 Median5()
 ```
 
-### Toggle
-Emits an state that toggles each time an item is received
-```
-Toggle(bool state = false)
-```
-
-### Threshold
-Emits a status variable, which varies when the value received goes above or below a certain Threshold
-```
-Threshold(T threshold)
-```
-
-```
-Threshold(T threshold, bool initialState)
-```
-
-```
-Threshold(T lowThreshold, T highThreshold)
-```
-
-```
-Threshold(T lowThreshold, T highThreshold, bool initialState)
-```
-
 ### LowPass
 Emits the low pass filter of the received items
 ```
@@ -74,6 +50,30 @@ StopBand(const double alpha1, const double alpha2)
 Emits the pass band filter of the received items
 ```
 PassBand(const double alpha1, const double alpha2)
+```
+
+### Toggle
+Emits an state that toggles each time an item is received
+```
+Toggle(bool state = false)
+```
+
+### Threshold
+Emits a status variable, which varies when the value received goes above or below a certain Threshold
+```
+Threshold(T threshold)
+```
+
+```
+Threshold(T threshold, bool initialState)
+```
+
+```
+Threshold(T lowThreshold, T highThreshold)
+```
+
+```
+Threshold(T lowThreshold, T highThreshold, bool initialState)
 ```
 
 ### Debounce
