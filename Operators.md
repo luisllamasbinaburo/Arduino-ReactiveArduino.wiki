@@ -1,12 +1,12 @@
 ### Operator First
-Emits the first item in a sequence, when the sequence is complete.
+Emits the first item in a sequence, when the sequence is complete
 ```
 First()
 ```
 *To emit as soon as received use `TakeFirst()`*
 
 ### Operator Last
-Emits the last item in a sequence, when the sequence is complete.
+Emits the last item in a sequence, when the sequence is complete
 ```
 First()
 ```
@@ -16,7 +16,7 @@ Last()
 ```
 
 ### Operator Distinct
-Emits the item received if is not equal to the last item received.
+Emits the item received if is not equal to the last item received
 ```
 Distinct() 
 ```
