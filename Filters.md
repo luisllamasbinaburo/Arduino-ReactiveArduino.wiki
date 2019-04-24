@@ -77,7 +77,7 @@ Threshold(T lowThreshold, T highThreshold, bool initialState)
 ```
 
 ### Filter Debounce
-Ignore items received after a time intervall
+Ignore items received after a time interval
 
 *Millis version*
 ```
