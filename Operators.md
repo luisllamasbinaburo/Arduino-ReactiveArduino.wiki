@@ -1,11 +1,11 @@
-### First
+### Operator First
 Emits the first item in a sequence, when the sequence is complete.
 ```
 First()
 ```
 *To emit as soon as received use `TakeFirst()`*
 
-### Last
+### Operator Last
 Emits the last item in a sequence, when the sequence is complete.
 ```
 First()
@@ -15,103 +15,103 @@ First()
 Last()
 ```
 
-### Distinct
+### Operator Distinct
 Emits the item received if is not equal to the last item received.
 ```
 Distinct() 
 ```
 
-### Where
+### Operator Where
 Emit the item received if it satisfy a condition
 ```
 Where(ReactiveCondition<T> condition)
 ```
 
-### Select
+### Operator Select
 Emit the item received transformed by a function
 ```
 Select(ReactiveFunction<T> function)
 ```
 
-### ForEach
+### Operator ForEach
 Performs an action each time it received an item
 ```
 ForEach(ReactiveAction<T> function)
 ```
 
-### If
+### Operator If
 Performs an action each time if the item received satisfy a condition
 ```
 If(ReactiveCondition<T> condition, ReactiveAction<T> function)
 ```
 
-### Cast
+### Operator Cast
 Cast the received item
 ```
 Cast()
 ```
 
-### Map
+### Operator Map
 Emit the item received transformed by a function to another type of data
 ```
 Map(ReactiveMap<Torig, Tdest> map)
 ```
 
-### Skip
+### Operator Skip
 Skips N items received
 ```
 Skip(size_t num)
 ```
 
-### SkipUntil
+### Operator SkipUntil
 Skips until received item satisfy a condition
 ```
 SkipUntil(ReactiveCondition<T> condition)
 ```
 
-### SkipWhile
+### Operator SkipWhile
 Skips while received item satisfy a condition
 ```
 SkipWhile(ReactiveCondition<T> condition)
 ```
 
-### Take
+### Operator Take
 Emits the N first items received
 ```
 Take(size_t num)
 ```
 
-### TakeAt
+### Operator TakeAt
 Emits the N item received
 ```
 TakeAt(size_t index)
 ```
 
-### TakeFirst
+### Operator TakeFirst
 Emits the first item received
 ```
 TakeFirst()
 ```
 
-### TakeLast
+### Operator TakeLast
 Emits the last item received
 ```
 TakeLast()
 ```
 
-### TakeUntil
+### Operator TakeUntil
 Emits until received item satisfy a condition
 ```
 TakeUntil(ReactiveCondition<T> condition)
 ```
 
-### TakeWhile
+### Operator TakeWhile
 Emits while received item satisfy a condition
 ```
 TakeWhile(ReactiveCondition<T> condition)
 ```
 
-### Timestamp
+### Operator Timestamp
 Emits timestamp when a item is received
 
 *Millis version*
@@ -124,7 +124,7 @@ Millis()
 Micros()
 ```
 
-### Elapsed
+### Operator Elapsed
 Emits time elapsed since last item is received
 
 *Millis version*
@@ -137,49 +137,49 @@ ElapsedMillis()
 ElapsedMicros()
 ```
 
-### Repeat
+### Operator Repeat
 Repeat a sequence N times
 ```
 Repeat(size_t N)
 ```
 
-### Loop
+### Operator Loop
 Loops a sequence forever
 ```
 Loop()
 ```
 
-### NotReset
+### Operator NotReset
 Breaks the reset signal upwards
 ```
 NotReset()
 ```
 
-### Split
+### Operator Split
 Split an string using a separator
 ```
 Split(char separator = ',')
 ```
 
-### Buffer
+### Operator Buffer
 WIP
 ```
 Buffer()
 ```
 
-### Join
+### Operator Join
 Join received items using a separator
 ```
 Join(char separator = ',')
 ```
 
-### ParseInt
+### Operator ParseInt
 Parse the received item to Int
 ```
 ParseInt()
 ```
 
-### ParseFloat
+### Operator ParseFloat
 Parse the received item to Float
 ```
 ParseFloat()
