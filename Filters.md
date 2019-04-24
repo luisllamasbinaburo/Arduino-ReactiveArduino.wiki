@@ -93,7 +93,6 @@ WindowMillis(const uint8_t num, const unsigned long interval)
 ```
 
 *Micros version*
-### WindowMicros
 ```
 WindowMicros(const uint8_t num, const unsigned long interval)
 ```
