@@ -28,6 +28,12 @@ Emits the median of five latest received items
 Median5()
 ```
 
+### Toggle
+Emits an state that toggles each time an item is received
+```
+Toggle(bool state = false)
+```
+
 ### Threshold
 Emits a status variable, which varies when the value received goes above or below a certain Threshold
 ```
