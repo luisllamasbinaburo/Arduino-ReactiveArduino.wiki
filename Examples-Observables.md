@@ -12,7 +12,7 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -38,7 +38,7 @@ void setup()
 	while (!Serial) delay(1);
 
 	Reactive::FromRange<int>(1, 10, 2)
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -58,7 +58,7 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableRange
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -81,7 +81,7 @@ void setup()
 	while (!Serial) delay(1);
 
 	Reactive::FromArray(values, valuesLength)
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -104,7 +104,7 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -123,7 +123,7 @@ auto interval= Reactive::IntervalMillis<unsigned long>(1000);
 void setup()
 {
 	interval
-		>> Reactive::ToSerial<unsigned long>();
+	>> Reactive::ToSerial<unsigned long>();
 }
 
 void loop()
@@ -141,7 +141,7 @@ auto timer = Reactive::TimerMillis<unsigned long>(1000);
 void setup()
 {
 	timer
-		>> Reactive::ToSerial<unsigned long>();
+	>> Reactive::ToSerial<unsigned long>();
 }
 
 void loop()
@@ -158,7 +158,7 @@ auto reactiveInput = Reactive::FromDigitalInput<int>(10, INPUT_PULLUP);
 void setup()
 {
 	reactiveInput
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -176,7 +176,7 @@ auto reactiveInput = Reactive::FromAnalogInput<int>(A0, INPUT_PULLUP);
 void setup()
 {
 	reactiveInput
-		>> Reactive::ToSerial<int>();
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
