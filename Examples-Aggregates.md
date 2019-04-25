@@ -1,4 +1,3 @@
-# Aggregates Examples
 ## Count/Sum/Min/Max/Average/RMS
 ```c++
 #include "ReactiveArduinoLib.h"
