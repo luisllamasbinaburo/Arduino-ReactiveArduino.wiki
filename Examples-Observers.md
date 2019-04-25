@@ -60,3 +60,28 @@ void loop()
 {
 }
 ```
+
+## DoNothing
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::If<int>([](int x) { return x > 2; }, [](int x) {Serial.println(10 * x); })
+		>> Reactive::If<int>([](int x) { return x <= 2; }, [](int x) {Serial.println(5* x); })
+		>> Reactive::DoNothing<int>();
+}
+
+void loop()
+{
+}
+```
