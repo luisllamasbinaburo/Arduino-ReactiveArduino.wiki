@@ -1,3 +1,5 @@
+*★ = important*
+
 ## FromProperty ★
 ```c++
 #include "ReactiveArduinoLib.h"
