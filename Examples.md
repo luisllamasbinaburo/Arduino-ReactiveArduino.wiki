@@ -46,7 +46,7 @@ void loop()
 }
 ```
 
-## Distinct
+## Cast
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -58,8 +58,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::Distinct<int>()
-		>> Reactive::ToSerial<int>();
+		>> Reactive::Cast<int, float>()
+		>> Reactive::ToSerial<float>();
 }
 
 void loop() 
@@ -75,7 +75,31 @@ void loop()
 }
 ```
 
-## Cast
+## Map
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::Map<int, double>([](int x) { return 2.0 * x; })
+		>> Reactive::ToSerial<double>();
+}
+
+void loop()
+{
+}
+```
+
+## Distinct
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -87,8 +111,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::Cast<int, float>()
-		>> Reactive::ToSerial<float>();
+		>> Reactive::Distinct<int>()
+		>> Reactive::ToSerial<int>();
 }
 
 void loop() 
@@ -167,6 +191,35 @@ void setup()
 	observableInt
 		>> Reactive::Max<int>()  //same for Sum, Min, Max, Average or RMS
 		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+	delay(1000);
+	observableInt = 1;
+	delay(1000);
+	observableInt = 2;
+	delay(1000);
+	observableInt = 2;
+	delay(1000);
+	observableInt = 3;
+}
+```
+
+## Timestamp (millis or micros)
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableInt = Reactive::FromProperty<int>();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableInt
+		>> Reactive::Millis<int>()  // Millis() or Micros()
+		>> Reactive::ToSerial<unsigned long>();
 }
 
 void loop()
