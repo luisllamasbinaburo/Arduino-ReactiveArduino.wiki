@@ -18,4 +18,16 @@
 
 ### Examples
 
-[Examples](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples)
+[Observables](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Observables)
+
+[Observers](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Observers)
+
+[Operators](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Operators)
+
+[Transformations](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Transformations)
+
+[Filters](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Filters)
+
+[Aggregates](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Aggregates)
+
+[Advanced](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples-Advanced)
