@@ -1,4 +1,6 @@
-## Where
+*★ = important*
+
+## Where ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -22,7 +24,7 @@ void loop()
 }
 ```
 
-## Distinct
+## Distinct ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
