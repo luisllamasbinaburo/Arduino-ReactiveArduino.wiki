@@ -87,3 +87,77 @@ void loop()
 {
 }
 ```
+
+## Property
+```c++
+#include "ReactiveArduinoLib.h"
+
+int myProperty;
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromRange<int>(1, 10, 2)
+	>> Reactive::ToProperty<int>(myProperty);
+}
+
+void loop()
+{
+}
+```
+## ToArray
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 };
+const size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+int finalValues[valuesLength];
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromArray<int>(values, valuesLength)
+	>> Reactive::Select<int>([](int x) {return 2 * x; })
+	>> Reactive::ToArray<int>(finalValues, valuesLength);
+
+	for (size_t i = 0; i < valuesLength; i++)
+		Serial.println(finalValues[i]);
+}
+
+void loop()
+{
+}
+```
+
+## ToCircularBuffer
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 };
+const size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+const size_t finalValuesLength = 5;
+int finalValues[finalValuesLength];
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromArray<int>(values, valuesLength)
+	>> Reactive::Select<int>([](int x) {return 2 * x; })
+	>> Reactive::ToCircularBuffer<int>(finalValues, finalValuesLength);
+
+	for (size_t i = 0; i < finalValuesLength; i++)
+		Serial.println(finalValues[i]);
+}
+
+void loop()
+{
+}
+```
