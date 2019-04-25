@@ -138,3 +138,47 @@ void loop()
 	observableInt = 3;
 }
 ```
+
+## IsGreater/IsLower/IsEquals/IsNotEquals...
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4, 2, 6, 2, 4 };
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromArray<int>(values, valuesLength)
+	>> Reactive::IsGreater(3)
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
+## IsZero/IsNotZero
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4, 2, 6, 2, 4 };
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromArray<int>(values, valuesLength)
+	>> Reactive::IsZero<int>()
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
