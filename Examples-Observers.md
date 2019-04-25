@@ -162,6 +162,64 @@ void loop()
 }
 ```
 
+## ToDigitalOutput
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableInt = Reactive::FromProperty<int>();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableInt
+	>> Reactive::Select<int>([](int x) {return x >=3 ? HIGH : LOW; })
+	>> Reactive::ToDigitalOutput<int>(10);
+}
+
+void loop()
+{
+	delay(1000);
+	observableInt = 1;
+	delay(1000);
+	observableInt = 5;
+	delay(1000);
+	observableInt = 2;
+	delay(1000);
+	observableInt = 3;
+}
+```
+
+## ToAnalogOutput
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableInt = Reactive::FromProperty<int>();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableInt
+	>> Reactive::Select<int>([](int x) {return x * 50; })
+	>> Reactive::ToAnalogOutput<int>(11);
+}
+
+void loop()
+{
+	delay(1000);
+	observableInt = 1;
+	delay(1000);
+	observableInt = 5;
+	delay(1000);
+	observableInt = 2;
+	delay(1000);
+	observableInt = 3;
+}
+```
+
 ## ToSerial
 ```c++
 #include "ReactiveArduinoLib.h"
