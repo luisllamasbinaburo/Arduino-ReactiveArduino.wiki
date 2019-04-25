@@ -97,6 +97,62 @@ void loop()
 }
 ```
 
+## Limit
+```c++
+#include "ReactiveArduinoLib.h"
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromRange<int>(0, 10)
+	>> Reactive::Limit<int>(2, 5)
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
+## Scale
+```c++
+#include "ReactiveArduinoLib.h"
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromRange<int>(0, 10)
+	>> Reactive::Scale<int>(0, 10, 100, 200)
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
+```c++
+#include "ReactiveArduinoLib.h"
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromRange<int>(0, 10)
+	>> Reactive::Scale<int>(100)
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
 ## Timestamp (millis or micros)
 ```c++
 #include "ReactiveArduinoLib.h"
