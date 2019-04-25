@@ -161,3 +161,24 @@ void loop()
 {
 }
 ```
+
+## ToSerial
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 };
+const size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromArray<int>(values, valuesLength)
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
