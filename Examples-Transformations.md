@@ -1,4 +1,3 @@
-# Transformations Examples
 ## Select
 ```c++
 #include "ReactiveArduinoLib.h"
