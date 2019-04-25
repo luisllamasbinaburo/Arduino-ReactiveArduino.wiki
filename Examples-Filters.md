@@ -88,6 +88,7 @@ void loop()
 ```
 
 ## PassBand/StopBand
+```c++
 #include "ReactiveArduinoLib.h"
 
 int values[] = { 0, 1, 1, 2, 1, 5, 4, 2, 6, 2, 4 };
@@ -107,3 +108,33 @@ void setup()
 void loop()
 {
 }
+```
+
+## Debounce (millis or micros)
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableInt = Reactive::FromProperty<int>();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableInt
+		>> Reactive::DebounceMillis<int>(25)  //DebounceMillis or DebounceMicros
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+	delay(2000);
+	observableInt = 1;
+	delay(10);
+	observableInt = 2;  // Debounce ignore this
+	delay(5);
+	observableInt = 2;  // Debounce ignore this
+	delay(100);
+	observableInt = 3;
+}
+```
