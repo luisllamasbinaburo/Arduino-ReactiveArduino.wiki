@@ -184,3 +184,88 @@ void loop()
 	reactiveInput.Next();
 }
 ```
+
+## FromSerial
+#### Integer
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableSerial = Reactive::FromSerialInteger();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableSerial
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+	observableSerial.Recieve();
+}
+```
+
+#### Float
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableSerial = Reactive::FromSerialFloat();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableSerial
+	>> Reactive::ToSerial<float>();
+}
+
+void loop()
+{
+	observableSerial.Recieve();
+}
+```
+
+#### String
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableSerial = Reactive::FromSerialString();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableSerial
+	>> Reactive::ToSerial<String>();
+}
+
+void loop()
+{
+	observableSerial.Recieve();
+}
+```
+
+#### Char
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto observableSerial = Reactive::FromSerialChar();
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableSerial
+	>> Reactive::ToSerial<char>();
+}
+
+void loop()
+{
+	observableSerial.Recieve();
+}
+```
