@@ -1,4 +1,3 @@
-# Advanced Examples
 ## Cast + Scale + AdcToVoltage
 ```c++
 #include "ReactiveArduinoLib.h"
