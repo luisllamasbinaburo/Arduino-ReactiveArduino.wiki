@@ -42,13 +42,13 @@ Stores the items emitted in an existing array, treated as a circular buffer
 ToCircularBuffer(T *array, size_t length)
 ```
 
-### Observer Digital Pin
+### Observer Digital Output
 Sends the sequence items to an digital pin
 ```
 ToDigital(uint8_t pin)
 ```
 
-### Observer Analog Pin
+### Observer Analog Output
 Sends the sequence items to an analog pin
 ```
 ToAnalog(uint8_t pin)
