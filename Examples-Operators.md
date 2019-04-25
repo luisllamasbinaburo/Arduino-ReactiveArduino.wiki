@@ -1,4 +1,3 @@
-# Operators Examples
 ## Where
 ```c++
 #include "ReactiveArduinoLib.h"
