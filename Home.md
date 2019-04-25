@@ -1,5 +1,7 @@
 Welcome to the Reactive Arduino wiki.
 
+![alt text](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/blob/master/ReactiveArduino%20Legend.png "Legend")
+
 [Observables](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Observables)
 
 [Observers](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Observers)
