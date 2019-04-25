@@ -15,8 +15,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-		>> Reactive::Where<int>([](int x) {return x > 2; })
-		>> Reactive::ToSerial<int>();
+	>> Reactive::Where<int>([](int x) {return x > 2; })
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
@@ -36,8 +36,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::Distinct<int>()
-		>> Reactive::ToSerial<int>();
+	>> Reactive::Distinct<int>()
+	>> Reactive::ToSerial<int>();
 }
 
 void loop() 
@@ -68,11 +68,11 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-		>> Reactive::If<int>([](int x) { return x > 2; }, 
-				     [](int x) {Serial.println(10 * x); })
-		>> Reactive::If<int>([](int x) { return x <= 2; }, 
-				     [](int x) {Serial.println(5 * x); })
-		>> Reactive::DoNothing<int>();
+	>> Reactive::If<int>([](int x) { return x > 2; }, 
+			     [](int x) {Serial.println(10 * x); })
+	>> Reactive::If<int>([](int x) { return x <= 2; }, 
+			     [](int x) {Serial.println(5 * x); })
+	>> Reactive::DoNothing<int>();
 }
 
 void loop()
@@ -95,8 +95,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-		>> Reactive::ForEach<int>([](int x) {Serial.println(x); })
-		>> Reactive::DoNothing<int>();
+	>> Reactive::ForEach<int>([](int x) {Serial.println(x); })
+	>> Reactive::DoNothing<int>();
 }
 
 void loop()
@@ -119,8 +119,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-		>> Reactive::Repeat<int>(3)
-		>> Reactive::ToSerial<int>();
+	>> Reactive::Repeat<int>(3)
+	>> Reactive::ToSerial<int>();
 }
 
 void loop()
