@@ -1,6 +1,6 @@
 *★ = important*
 
-## Do
+## Do ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -61,7 +61,7 @@ void loop()
 }
 ```
 
-## DoNothing
+## DoNothing ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
