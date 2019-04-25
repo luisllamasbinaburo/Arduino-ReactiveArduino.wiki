@@ -16,6 +16,14 @@ Performs an action on each emmited item, and another action at the end of the se
 DoAndFinally(ReactiveAction<T> doAction, ReactiveCallback finallyAction)
 ```
 
+### Observer DoNothing
+Suscribes to and observable but do nothing with the received items.
+
+*Usefull when you use ForEach or If operators, but no really interested in a Observer*
+```
+DoAndFinally(ReactiveAction<T> doAction, ReactiveCallback finallyAction)
+```
+
 ### Observer Property
 Stores the sequence items in a variable
 ```
