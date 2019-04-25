@@ -36,6 +36,50 @@ void loop()
 	observableRange.Next();
 	delay(1000);
 }
+```
 
+## Array
+```c++
+#include "ReactiveArduinoLib.h"
 
+int values[] = { 0, 1, 1, 2, 1, 5, 4 };
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromArray(values, valuesLength)
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
+## ArrayDefer
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 };
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArrayDefer<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+	observableArray.Next();
+	delay(1000);
+}
 ```
