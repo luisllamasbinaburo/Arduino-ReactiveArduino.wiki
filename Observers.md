@@ -17,7 +17,7 @@ DoAndFinally(ReactiveAction<T> doAction, ReactiveCallback finallyAction)
 ```
 
 ### Observer DoNothing
-Suscribes to and observable but do nothing with the received items.
+Suscribes to and observable but do nothing with received items.
 
 *Usefull when you use ForEach or If operators, but no really interested in a Observer*
 ```
@@ -25,37 +25,37 @@ DoAndFinally(ReactiveAction<T> doAction, ReactiveCallback finallyAction)
 ```
 
 ### Observer Property
-Stores the sequence items in a variable
+Stores received item in a variable
 ```
 ToProperty(T & property)
 ```
 
 ### Observer Array
-Stores the items emitted in an existing array
+Stores received items in an existing array
 ```
 ToArray(T *array, size_t length)
 ```
 
 ### Observer CircularBuffer
-Stores the items emitted in an existing array, treated as a circular buffer
+Stores received items in an existing array, treated as a circular buffer
 ```
 ToCircularBuffer(T *array, size_t length)
 ```
 
 ### Observer Digital Output
-Sends the sequence items to an digital pin
+Sends received item to an digital pin
 ```
 ToDigital(uint8_t pin)
 ```
 
 ### Observer Analog Output
-Sends the sequence items to an analog pin
+Sends received item to an analog pin
 ```
 ToAnalog(uint8_t pin)
 ```
 
 ### Observer Serial
-Sends the sequence items to the serial port
+Sends received item to serial port
 ```
 ToSerial()
 ```
