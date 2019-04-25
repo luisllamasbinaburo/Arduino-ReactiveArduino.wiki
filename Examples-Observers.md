@@ -32,8 +32,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	Reactive::FromRange<int>(1, 10, 2)
-	>> Reactive::DoAndFinally<int>([](int x) { Serial.println(2 * x); },
-								   []() { Serial.println("No more items"); });
+	>> Reactive::DoAndFinally<int>( [](int x) { Serial.println(2 * x); },
+					[]() { Serial.println("No more items"); });
 }
 
 void loop()
