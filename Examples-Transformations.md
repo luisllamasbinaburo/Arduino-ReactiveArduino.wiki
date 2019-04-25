@@ -78,6 +78,25 @@ void loop()
 }
 ```
 
+## Reduce
+```c++
+#include "ReactiveArduinoLib.h"
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	Reactive::FromRange<int>(0, 10)
+	>> Reactive::Reduce<int>([](int acum, int current) { return acum + current; })
+	>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
 ## Timestamp (millis or micros)
 ```c++
 #include "ReactiveArduinoLib.h"
