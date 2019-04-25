@@ -1,7 +1,14 @@
-#include "ReactiveArduinoLib.h"
+# Observables Examples
 
+
+# Observers Examples
+
+
+# Operators Examples
 ## Where
 ```c++
+#include "ReactiveArduinoLib.h"
+
 int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
@@ -15,83 +22,6 @@ void setup()
 	observableArray
 		>> Reactive::Where<int>([](int x) {return x > 2; })
 		>> Reactive::ToSerial<int>();
-}
-
-void loop()
-{
-}
-```
-
-## Select
-```c++
-#include "ReactiveArduinoLib.h"
-
-int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
-size_t valuesLength = sizeof(values) / sizeof(values[0]);
-
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
-
-void setup()
-{
-	Serial.begin(9600);
-	while (!Serial) delay(1);
-
-	observableArray
-		>> Reactive::Select<int>([](int x) {return x * 2; })
-		>> Reactive::ToSerial<int>();
-}
-
-void loop()
-{
-}
-```
-
-## Cast
-```c++
-#include "ReactiveArduinoLib.h"
-
-auto observableInt = Reactive::FromProperty<int>();
-
-void setup()
-{
-	Serial.begin(9600);
-	while (!Serial) delay(1);
-
-	observableInt
-		>> Reactive::Cast<int, float>()
-		>> Reactive::ToSerial<float>();
-}
-
-void loop() 
-{
-	delay(1000);
-	observableInt = 1;
-	delay(1000);
-	observableInt = 2;
-	delay(1000);
-	observableInt = 2;
-	delay(1000);
-	observableInt = 3;
-}
-```
-
-## Map
-```c++
-#include "ReactiveArduinoLib.h"
-
-int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
-size_t valuesLength = sizeof(values) / sizeof(values[0]);
-
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
-
-void setup()
-{
-	Serial.begin(9600);
-	while (!Serial) delay(1);
-
-	observableArray
-		>> Reactive::Map<int, double>([](int x) { return 2.0 * x; })
-		>> Reactive::ToSerial<double>();
 }
 
 void loop()
@@ -177,7 +107,59 @@ void loop()
 }
 ```
 
-## Count/Sum/Min/Max/Average/RMS
+## Repeat
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::Repeat<int>(3)
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
+
+
+# Transformations Examples
+## Select
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::Select<int>([](int x) {return x * 2; })
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+}
+```
+
+
+## Cast
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -189,11 +171,11 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::Max<int>()  //same for Sum, Min, Max, Average or RMS
-		>> Reactive::ToSerial<int>();
+		>> Reactive::Cast<int, float>()
+		>> Reactive::ToSerial<float>();
 }
 
-void loop()
+void loop() 
 {
 	delay(1000);
 	observableInt = 1;
@@ -203,6 +185,30 @@ void loop()
 	observableInt = 2;
 	delay(1000);
 	observableInt = 3;
+}
+```
+
+## Map
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::Map<int, double>([](int x) { return 2.0 * x; })
+		>> Reactive::ToSerial<double>();
+}
+
+void loop()
+{
 }
 ```
 
@@ -258,30 +264,41 @@ void loop()
 }
 ```
 
-## Repeat
+
+# Filters Examples
+
+# Aggregates Examples
+## Count/Sum/Min/Max/Average/RMS
 ```c++
 #include "ReactiveArduinoLib.h"
 
-int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
-size_t valuesLength = sizeof(values) / sizeof(values[0]);
-
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+auto observableInt = Reactive::FromProperty<int>();
 
 void setup()
 {
 	Serial.begin(9600);
 	while (!Serial) delay(1);
 
-	observableArray
-		>> Reactive::Repeat<int>(3)
+	observableInt
+		>> Reactive::Max<int>()  //same for Sum, Min, Max, Average or RMS
 		>> Reactive::ToSerial<int>();
 }
 
 void loop()
 {
+	delay(1000);
+	observableInt = 1;
+	delay(1000);
+	observableInt = 2;
+	delay(1000);
+	observableInt = 2;
+	delay(1000);
+	observableInt = 3;
 }
 ```
 
+
+# Advanced Examples
 ## Cast + Scale + AdcToVoltage
 ```c++
 #include "ReactiveArduinoLib.h"
