@@ -149,3 +149,38 @@ void loop()
 	timer.Update();
 }
 ```
+## Digital Input
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto reactiveInput = Reactive::FromDigitalInput<int>(10, INPUT_PULLUP);
+
+void setup()
+{
+	reactiveInput
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+	reactiveInput.Next();
+}
+```
+
+## Analog Input
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto reactiveInput = Reactive::FromAnalogInput<int>(A0, INPUT_PULLUP);
+
+void setup()
+{
+	reactiveInput
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
+	reactiveInput.Next();
+}
+```
