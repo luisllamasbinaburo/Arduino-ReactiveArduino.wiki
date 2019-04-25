@@ -131,7 +131,7 @@ void loop()
 }
 ```
 
-## Count, Sum, Min, Max, Average or RMS
+## Count/Sum/Min/Max/Average/RMS
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -143,7 +143,7 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::Max<int>()
+		>> Reactive::Max<int>()  //same for Sum, Min, Max, Average or RMS
 		>> Reactive::ToSerial<int>();
 }
 
@@ -157,5 +157,29 @@ void loop()
 	observableInt = 2;
 	delay(1000);
 	observableInt = 3;
+}
+```
+
+## Repeat
+```c++
+#include "ReactiveArduinoLib.h"
+
+int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+size_t valuesLength = sizeof(values) / sizeof(values[0]);
+
+auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+
+void setup()
+{
+	Serial.begin(9600);
+	while (!Serial) delay(1);
+
+	observableArray
+		>> Reactive::Repeat<int>(3)
+		>> Reactive::ToSerial<int>();
+}
+
+void loop()
+{
 }
 ```
