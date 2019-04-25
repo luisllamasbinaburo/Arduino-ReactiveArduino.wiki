@@ -1,10 +1,10 @@
-### Observables/Observers
+#### Observables/Observers
 
 [Observables](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Observables)
 
 [Observers](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Observers)
 
-### Operator
+#### Operators
 
 [Operators](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Operators)
 
@@ -14,6 +14,6 @@
 
 [Aggregates](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Aggregates)
 
-### Examples
+#### Examples
 
 [Examples](https://github.com/luisllamasbinaburo/Arduino-ReactiveArduino/wiki/Examples)
