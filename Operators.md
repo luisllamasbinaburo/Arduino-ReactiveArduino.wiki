@@ -1,3 +1,15 @@
+### Operator Where
+Emit the item received if it satisfy a condition
+```
+Where(ReactiveCondition<T> condition)
+```
+
+### Operator Distinct
+Emits the item received if is not equal to the last item received
+```
+Distinct() 
+```
+
 ### Operator First
 Emits the first item in a sequence, when the sequence is complete
 ```
@@ -13,48 +25,6 @@ First()
 *To emit as soon as received use `TakeLast()`*
 ```
 Last()
-```
-
-### Operator Distinct
-Emits the item received if is not equal to the last item received
-```
-Distinct() 
-```
-
-### Operator Where
-Emit the item received if it satisfy a condition
-```
-Where(ReactiveCondition<T> condition)
-```
-
-### Operator Select
-Emit the item received transformed by a function
-```
-Select(ReactiveFunction<T> function)
-```
-
-### Operator ForEach
-Performs an action each time it received an item
-```
-ForEach(ReactiveAction<T> function)
-```
-
-### Operator If
-Performs an action each time if the item received satisfy a condition
-```
-If(ReactiveCondition<T> condition, ReactiveAction<T> function)
-```
-
-### Operator Cast
-Cast the received item
-```
-Cast()
-```
-
-### Operator Map
-Emit the item received transformed by a function to another type of data
-```
-Map(ReactiveMap<Torig, Tdest> map)
 ```
 
 ### Operator Skip
@@ -111,36 +81,37 @@ Emits while received item satisfy a condition
 TakeWhile(ReactiveCondition<T> condition)
 ```
 
-### Operator Timestamp
-Emits timestamp when a item is received
+### Operator Batch
+Emits recevied items in N-size batchs, emits Completed after each batch, and reset automatically
+```
+Batch(size_t num)
+```
+
+### Operator Timeout
+Emits received items, but call a callback action if time between elements is greater than an interval
 
 *Millis version*
 ```
-Millis()
+TimeoutMillis(ReactiveAction<T> action)
 ```
 
 *Micros version*
 ```
-Micros()
+TimeoutMicros(ReactiveAction<T> action)
 ```
 
-### Operator Elapsed
-Emits time elapsed since last item is received
+*Need to call Update() method manually as frequently as posible*
 
-*Millis version*
+### Operator ForEach
+Performs an action each time it received an item
 ```
-ElapsedMillis()
-```
-
-*Micros version*
-```
-ElapsedMicros()
+ForEach(ReactiveAction<T> function)
 ```
 
-### Operator Repeat
-Repeat a sequence N times
+### Operator If
+Performs an action each time if the item received satisfy a condition
 ```
-Repeat(size_t N)
+If(ReactiveCondition<T> condition, ReactiveAction<T> function)
 ```
 
 ### Operator Loop
@@ -149,38 +120,22 @@ Loops a sequence forever
 Loop()
 ```
 
+### Operator Repeat
+Repeat a sequence N times
+```
+Repeat(size_t N)
+```
+
+### Operator Reset
+Breaks the reset signal upwards
+```
+Reset()
+```
+
+*Call Reset() method manually when necessary*
+
 ### Operator NotReset
 Breaks the reset signal upwards
 ```
 NotReset()
-```
-
-### Operator Split
-Split an string using a separator
-```
-Split(char separator = ',')
-```
-
-### Operator Buffer
-WIP
-```
-Buffer()
-```
-
-### Operator Join
-Join received items using a separator
-```
-Join(char separator = ',')
-```
-
-### Operator ParseInt
-Parse the received item to Int
-```
-ParseInt()
-```
-
-### Operator ParseFloat
-Parse the received item to Float
-```
-ParseFloat()
 ```
