@@ -68,8 +68,10 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-		>> Reactive::If<int>([](int x) { return x > 2; },
-							 [](int x) {Serial.println(10 * x); })
+		>> Reactive::If<int>([](int x) { return x > 2; }, 
+				     [](int x) {Serial.println(10 * x); })
+		>> Reactive::If<int>([](int x) { return x <= 2; }, 
+				     [](int x) {Serial.println(5 * x); })
 		>> Reactive::DoNothing<int>();
 }
 
