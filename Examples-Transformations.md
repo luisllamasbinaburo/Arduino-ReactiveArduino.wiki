@@ -1,4 +1,4 @@
-## Select
+## Select ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -23,7 +23,7 @@ void loop()
 ```
 
 
-## Cast
+## Cast ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
@@ -52,7 +52,7 @@ void loop()
 }
 ```
 
-## Map
+## Map ★
 ```c++
 #include "ReactiveArduinoLib.h"
 
