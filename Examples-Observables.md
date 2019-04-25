@@ -114,3 +114,38 @@ void loop()
 }
 ```
 
+## Interval (millis or micros)
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto interval= Reactive::IntervalMillis<unsigned long>(1000);
+
+void setup()
+{
+	interval
+		>> Reactive::ToSerial<unsigned long>();
+}
+
+void loop()
+{
+	interval.Update();
+}
+```
+
+## Timer (millis or micros)
+```c++
+#include "ReactiveArduinoLib.h"
+
+auto timer = Reactive::TimerMillis<unsigned long>(1000);
+
+void setup()
+{
+	timer
+		>> Reactive::ToSerial<unsigned long>();
+}
+
+void loop()
+{
+	timer.Update();
+}
+```
