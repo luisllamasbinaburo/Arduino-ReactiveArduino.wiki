@@ -7,7 +7,7 @@
 int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+auto observableArray = FromArray<int>(values, valuesLength);
 
 void setup()
 {
@@ -15,8 +15,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-	>> Reactive::Where<int>([](int x) {return x > 2; })
-	>> Reactive::ToSerial<int>();
+	>> Where<int>([](int x) {return x > 2; })
+	>> ToSerial<int>();
 }
 
 void loop()
@@ -28,7 +28,7 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = Reactive::FromProperty<int>();
+auto observableInt = FromProperty<int>();
 
 void setup()
 {
@@ -36,8 +36,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-	>> Reactive::Distinct<int>()
-	>> Reactive::ToSerial<int>();
+	>> Distinct<int>()
+	>> ToSerial<int>();
 }
 
 void loop() 
@@ -60,7 +60,7 @@ void loop()
 int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+auto observableArray = FromArray<int>(values, valuesLength);
 
 void setup()
 {
@@ -68,11 +68,11 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-	>> Reactive::If<int>([](int x) { return x > 2; }, 
+	>> If<int>([](int x) { return x > 2; }, 
 			     [](int x) {Serial.println(10 * x); })
-	>> Reactive::If<int>([](int x) { return x <= 2; }, 
+	>> If<int>([](int x) { return x <= 2; }, 
 			     [](int x) {Serial.println(5 * x); })
-	>> Reactive::DoNothing<int>();
+	>> DoNothing<int>();
 }
 
 void loop()
@@ -87,7 +87,7 @@ void loop()
 int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+auto observableArray = FromArray<int>(values, valuesLength);
 
 void setup()
 {
@@ -95,8 +95,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-	>> Reactive::ForEach<int>([](int x) {Serial.println(x); })
-	>> Reactive::DoNothing<int>();
+	>> ForEach<int>([](int x) {Serial.println(x); })
+	>> DoNothing<int>();
 }
 
 void loop()
@@ -111,7 +111,7 @@ void loop()
 int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
-auto observableArray = Reactive::FromArray<int>(values, valuesLength);
+auto observableArray = FromArray<int>(values, valuesLength);
 
 void setup()
 {
@@ -119,8 +119,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableArray
-	>> Reactive::Repeat<int>(3)
-	>> Reactive::ToSerial<int>();
+	>> Repeat<int>(3)
+	>> ToSerial<int>();
 }
 
 void loop()
