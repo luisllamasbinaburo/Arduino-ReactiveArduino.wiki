@@ -2,7 +2,7 @@
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = Reactive::FromProperty<int>();
+auto observableInt = FromProperty<int>();
 
 void setup()
 {
@@ -10,8 +10,8 @@ void setup()
 	while (!Serial) delay(1);
 
 	observableInt
-		>> Reactive::Max<int>()  //same for Sum, Min, Max, Average or RMS
-		>> Reactive::ToSerial<int>();
+		>> Max<int>()  //same for Sum, Min, Max, Average or RMS
+		>> ToSerial<int>();
 }
 
 void loop()
