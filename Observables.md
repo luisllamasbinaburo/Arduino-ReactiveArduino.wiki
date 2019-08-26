@@ -25,7 +25,7 @@ FromArrayDefer(T *array, size_t length)
 ### Observable Property
 Generates a wrapper around any variable
 ```
-FromProperty()
+Property<T>()
 ```
 
 *Observable Property emits any value asigned with the operator `=`, so it's used like a normal variable*
