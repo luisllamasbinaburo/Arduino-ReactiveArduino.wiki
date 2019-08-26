@@ -4,15 +4,13 @@
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
-
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromRange<int>(1, 10, 2)
-	>> Do<int>([](int x) { Serial.println(2 * x); });
+	Reactive::FromRange(1, 10, 2)
+	.Do([](int x) { Serial.println(2 * x); });
 }
 
 void loop()
@@ -24,15 +22,13 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
-
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromRange<int>(1, 10, 2)
-	>> DoAndFinally<int>( [](int x) { Serial.println(2 * x); },
+	Reactive::FromRange(1, 10, 2)
+	.DoAndFinally( 	[](int x) { Serial.println(2 * x); },
 					[]() { Serial.println("No more items"); });
 }
 
@@ -45,15 +41,13 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
-
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromRange<int>(1, 10, 2)
-	>> Finally<int>([]() { Serial.println("No more items"); });
+	Reactive::FromRange(1, 10, 2)
+	.Finally([]() { Serial.println("No more items"); });
 }
 
 void loop()
@@ -65,22 +59,20 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-int values[] = { 0, 1, 1, 2, 1, 5, 4 }; 
+int values[] = { 0, 1, 1, 2, 1, 5, 4 };
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
-
-auto observableArray = FromArray<int>(values, valuesLength);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	observableArray
-		>> If<int>([](int x) { return x > 2; }, 
-				     [](int x) {Serial.println(10 * x); })
-		>> If<int>([](int x) { return x <= 2; }, 
-				     [](int x) {Serial.println(5 * x); })
-		>> DoNothing<int>();
+	Reactive::FromArray(values, valuesLength)
+		.If([](int x) { return x > 2; },
+			[](int x) {Serial.println(10 * x); })
+		.If([](int x) { return x <= 2; },
+			[](int x) {Serial.println(5 * x); })
+		.DoNothing();
 }
 
 void loop()
@@ -96,11 +88,11 @@ int myProperty;
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromRange<int>(1, 10, 2)
-	>> ToProperty<int>(myProperty);
+	Reactive::FromRange(1, 10, 2)
+	.ToProperty(myProperty);
 }
 
 void loop()
@@ -114,16 +106,16 @@ void loop()
 int values[] = { 0, 1, 1, 2, 1, 5, 4 };
 const size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
-int finalValues[valuesLength];
+float finalValues[valuesLength];
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> Select<int>([](int x) {return 2 * x; })
-	>> ToArray<int>(finalValues, valuesLength);
+	Reactive::FromArray(values, valuesLength)
+		.Select<float>([](int x) -> float {return 2.0 * x; })
+		.ToArray(finalValues, valuesLength);
 
 	for (size_t i = 0; i < valuesLength; i++)
 		Serial.println(finalValues[i]);
@@ -142,16 +134,16 @@ int values[] = { 0, 1, 1, 2, 1, 5, 4 };
 const size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 const size_t finalValuesLength = 5;
-int finalValues[finalValuesLength];
+float finalValues[finalValuesLength];
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> Select<int>([](int x) {return 2 * x; })
-	>> ToCircularBuffer<int>(finalValues, finalValuesLength);
+	Reactive::FromArray(values, valuesLength)
+		.Select<float>([](int x) -> float {return 2 * x; })
+		.ToCircularBuffer(finalValues, finalValuesLength);
 
 	for (size_t i = 0; i < finalValuesLength; i++)
 		Serial.println(finalValues[i]);
@@ -166,16 +158,16 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
+auto observableInt = Reactive::Property<int>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableInt
-	>> Select<int>([](int x) {return x >=3 ? HIGH : LOW; })
-	>> ToDigitalOutput<int>(10);
+	.Select([](int x) {return x >= 3 ? HIGH : LOW; })
+	.ToDigitalOutput(10);
 }
 
 void loop()
@@ -195,16 +187,16 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
+auto observableInt = Reactive::Property<int>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableInt
-	>> Select<int>([](int x) {return x * 50; })
-	>> ToAnalogOutput<int>(11);
+	.Select([](int x) {return x * 50; })
+	.ToAnalogOutput(11);
 }
 
 void loop()
@@ -229,11 +221,11 @@ const size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.ToSerial();
 }
 
 void loop()
