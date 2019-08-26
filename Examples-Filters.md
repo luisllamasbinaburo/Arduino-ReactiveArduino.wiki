@@ -7,12 +7,12 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> OnFalling<int>()  //OnRising or OnFalling
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.OnFalling()  //OnRising or OnFalling
+	.ToSerial();
 }
 
 void loop()
@@ -29,12 +29,12 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> Median3<int>() // Median3 or Median5
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.Median3() // Median3 or Median5
+	.ToSerial();
 }
 
 void loop()
@@ -51,12 +51,13 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> MovingAverage<int>(4)  //MovingAverage or MovingRMS
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.ToFloat()
+	.MovingAverage(4)  //MovingAverage or MovingRMS
+	.ToSerial();
 }
 
 void loop()
@@ -73,13 +74,13 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> Cast<int, float>()
-	>> LowPass<float>(0.4)  //LowPass or HighPass
-	>> ToSerial<float>();
+	Reactive::FromArray(values, valuesLength)
+	.Cast<float>()
+	.LowPass(0.4)  //LowPass or HighPass
+	.ToSerial();
 }
 
 void loop()
@@ -96,13 +97,13 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> Cast<int, float>()
-	>> PassBand<float>(0.35, 0.65) //PassBand or StopBand
-	>> ToSerial<float>();
+	Reactive::FromArray(values, valuesLength)
+	.Cast<float>()
+	.PassBand(0.35, 0.65) //PassBand or StopBand
+	.ToSerial();
 }
 
 void loop()
@@ -114,28 +115,28 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
+auto observableInt = Reactive::Property<int>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableInt
-		>> DebounceMillis<int>(25)  //DebounceMillis or DebounceMicros
-		>> ToSerial<int>();
+	.DebounceMillis(25)  //DebounceMillis or DebounceMicros
+	.ToSerial();
 }
 
 void loop()
 {
 	delay(2000);
-	observableInt = 1;
+	observableInt = 1;  // Print this
 	delay(10);
-	observableInt = 2;  // Debounce ignore this
+	observableInt = 2;  // Debounce make ignore this
 	delay(5);
 	observableInt = 2;  // Debounce ignore this
 	delay(100);
-	observableInt = 3;
+	observableInt = 3;	// Print this
 }
 ```
 
@@ -148,12 +149,12 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> IsGreater(3)
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.IsGreater(3)
+	.ToSerial();
 }
 
 void loop()
@@ -170,12 +171,12 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray<int>(values, valuesLength)
-	>> IsZero<int>()
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.IsZero()
+	.ToSerial();
 }
 
 void loop()
