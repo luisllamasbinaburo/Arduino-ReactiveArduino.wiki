@@ -4,15 +4,15 @@
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableInt = FromProperty<int>();
+auto observableInt = Reactive::Property();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableInt
-	>> ToSerial<int>();
+	.ToSerial();
 }
 
 void loop()
@@ -34,11 +34,11 @@ void loop()
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromRange<int>(1, 10, 2)
-	>> ToSerial<int>();
+	Reactive::FromRange(1, 10, 2)
+	.ToSerial();
 }
 
 void loop()
@@ -50,21 +50,21 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableRange = FromRangeDefer<int>(1, 5, 1);
+auto observableRange = Reactive::FromRangeDefer(1, 5, 1);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableRange
-	>> ToSerial<int>();
+		.ToSerial();
 }
 
 void loop()
 {
 	observableRange.Next();
-	delay(1000);
+	delay(250);
 }
 ```
 
@@ -77,11 +77,11 @@ size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
-	FromArray(values, valuesLength)
-	>> ToSerial<int>();
+	Reactive::FromArray(values, valuesLength)
+	.ToSerial();
 }
 
 void loop()
@@ -96,21 +96,21 @@ void loop()
 int values[] = { 0, 1, 1, 2, 1, 5, 4 };
 size_t valuesLength = sizeof(values) / sizeof(values[0]);
 
-auto observableArray = FromArrayDefer<int>(values, valuesLength);
+auto observableArray = Reactive::FromArrayDefer(values, valuesLength);
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableArray
-	>> ToSerial<int>();
+	.ToSerial();
 }
 
 void loop()
 {
 	observableArray.Next();
-	delay(1000);
+	delay(250);
 }
 ```
 
@@ -118,12 +118,15 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto interval= IntervalMillis<unsigned long>(1000);
+auto interval= Reactive::IntervalMillis(1000);
 
 void setup()
 {
+	Serial.begin(115200);
+	while (!Serial) delay(1);
+
 	interval
-	>> ToSerial<unsigned long>();
+	.ToSerial();
 }
 
 void loop()
@@ -136,12 +139,15 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto timer = TimerMillis<unsigned long>(1000);
+auto timer = Reactive::TimerMillis(1000);
 
 void setup()
 {
+	Serial.begin(115200);
+	while (!Serial) delay(1);
+
 	timer
-	>> ToSerial<unsigned long>();
+	.ToSerial();
 }
 
 void loop()
@@ -153,12 +159,15 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto reactiveInput = FromDigitalInput<int>(10, INPUT_PULLUP);
+auto reactiveInput = Reactive::FromDigitalInput(10, INPUT_PULLUP);
 
 void setup()
 {
+	Serial.begin(115200);
+	while (!Serial) delay(1);
+
 	reactiveInput
-	>> ToSerial<int>();
+	.ToSerial();
 }
 
 void loop()
@@ -171,12 +180,15 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto reactiveInput = FromAnalogInput<int>(A0, INPUT_PULLUP);
+auto reactiveInput = Reactive::FromAnalogInput(A0, INPUT_PULLUP);
 
 void setup()
 {
+	Serial.begin(115200);
+	while (!Serial) delay(1);
+	
 	reactiveInput
-	>> ToSerial<int>();
+	.ToSerial();
 }
 
 void loop()
@@ -190,20 +202,20 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableSerial = FromSerialInteger();
+auto observableSerial = Reactive::FromSerial<int>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableSerial
-	>> ToSerial<int>();
+	.ToSerial();
 }
 
 void loop()
 {
-	observableSerial.Recieve();
+	observableSerial.Receive();
 }
 ```
 
@@ -211,20 +223,20 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableSerial = FromSerialFloat();
+auto observableSerial = Reactive::FromSerial<float>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableSerial
-	>> ToSerial<float>();
+	.ToSerial();
 }
 
 void loop()
 {
-	observableSerial.Recieve();
+	observableSerial.Receive();
 }
 ```
 
@@ -232,20 +244,20 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableSerial = FromSerialString();
+auto observableSerial = Reactive::FromSerial<String>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableSerial
-	>> ToSerial<String>();
+	.ToSerial();
 }
 
 void loop()
 {
-	observableSerial.Recieve();
+	observableSerial.Receive();
 }
 ```
 
@@ -253,19 +265,19 @@ void loop()
 ```c++
 #include "ReactiveArduinoLib.h"
 
-auto observableSerial = FromSerialChar();
+auto observableSerial = Reactive::FromSerial<char>();
 
 void setup()
 {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	while (!Serial) delay(1);
 
 	observableSerial
-	>> ToSerial<char>();
+	.ToSerial();
 }
 
 void loop()
 {
-	observableSerial.Recieve();
+	observableSerial.Receive();
 }
 ```
